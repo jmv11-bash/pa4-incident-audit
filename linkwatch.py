@@ -49,7 +49,7 @@ def summarize(records):
     up = [r for r in records if r["state"] == "up"]
     down = sorted(r["device"] for r in records if r["state"] == "down")
     if up:
-        avg = round(sum(r["latency_ms"] for r in up) / len(records), 1)
+        avg = round(sum(r["latency_ms"] for r in up) / len(up), 1)
     else:
         avg = 0.0
     return {

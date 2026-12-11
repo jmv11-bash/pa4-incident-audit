@@ -45,3 +45,8 @@ Symptom: Running `ansible/site.yml` against `ansible/inventory.ini` would match 
 Cause: `hosts: webservers` in `ansible/site.yml` did not match the `[web]` group defined in `ansible/inventory.ini`.
 Fix: Changed `hosts: webservers` to `hosts: web` in `ansible/site.yml`.
 Prevent: Run `ansible-playbook --syntax-check` and target-group checks against the inventory in CI.
+
+## Optional
+- R1 (`optional/bytown.cfg`): Fixed the `HTTP` service `host_name` from `bytown-web` to `bytown-web-18` so it matches the host object and `Seed` service definition.
+- R2 (`optional/events.ndjson`): Verified bulk NDJSON formatting (`index` action lines paired with `id`, `path`, `status`, and `bytes` event documents for `bytown-events`).
+- R3 (`optional/QUERIES.md`): Added Elasticsearch `_count` and `_search` `terms` aggregation queries plus the error golden signal for `bytown-events`.
